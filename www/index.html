@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MUSA AI Offline</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #121212; color: #ffffff; padding: 15px; margin: 0; }
+        .chat-container { max-width: 100%; margin: 0 auto; display: flex; flex-direction: column; height: 92vh; }
+        h2 { text-align: center; color: #0084ff; margin: 10px 0; }
+        #messages { list-style-type: none; margin: 0; padding: 0; flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; }
+        #messages li { padding: 12px; margin-bottom: 10px; border-radius: 18px; max-width: 80%; width: fit-content; word-break: break-word; }
+        .user-msg { background: #0084ff; color: white; align-self: flex-end; }
+        .ai-msg { background: #292929; color: #e4e6eb; align-self: flex-start; }
+        .sender-name { font-size: 0.75em; font-weight: bold; display: block; margin-bottom: 4px; color: #b0b3b8; }
+        #form { display: flex; gap: 8px; padding-top: 10px; }
+        #input { flex-grow: 1; padding: 12px; border: 1px solid #3a3b3c; background: #242526; color: white; border-radius: 25px; outline: none; }
+        button { padding: 12px 20px; background: #0084ff; color: white; border: none; border-radius: 25px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <h2>MUSA AI (Offline Mode)</h2>
+        <ul id="messages">
+            <li class="ai-msg"><span class="sender-name">Hazida AI</span>Hello Musa! I am running completely offline on your phone now. No internet needed!</li>
+        </ul>
+        <form id="form" onsubmit="sendMessage(event)">
+            <input id="input" autocomplete="off" placeholder="Type an offline message..." />
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <script>
+        const messagesContainer = document.getElementById('messages');
+        const inputField = document.getElementById('input');
+
+        // Offline AI response library loaded locally into memory
+        const offlineResponses = [
+            "I can hear you loud and clear, Musa! I don't need internet to talk to you.",
+            "This app is running 100% offline using your local mobile storage code.",
+            "Hazida AI is built directly inside your application framework.",
+            "You built this entire interface using Git Bash text commands!",
+            "Ask me anything, Musa. My offline database processor is active.",
+            "No servers, no modems, and no networks can stop us now!"
+        ];
+
+        function sendMessage(e) {
+            e.preventDefault();
+            const text = inputField.value.trim();
+            if (!text) return;
+
+            // 1. Display User Message Instantly
+            appendMessage('You', text, 'user-msg');
+            inputField.value = '';
+
+            // 2. Trigger Hazida AI offline brain response after a short delay
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * offlineResponses.length);
+                const reply = offlineResponses[randomIndex];
+                appendMessage('Hazida AI', reply, 'ai-msg');
+            }, 800);
+        }
+
+        function appendMessage(sender, text, className) {
+            const item = document.createElement('li');
+            item.className = className;
+            item.innerHTML = `<span class="sender-name">${sender}</span>\${text}`;
+            messagesContainer.appendChild(item);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+    </script>
+</body>
+</html>
